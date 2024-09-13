@@ -4,3 +4,5 @@ Welcome!
 ## Personal prefer docker container
 * [Setup Nextcloud use docker compose](https://github.com/step-chen/knowledge/wiki/Docker-Compose-Nextcloud)
 * [Setup Trilium Notes use docker compose](https://github.com/step-chen/knowledge/wiki/Docker-Compose-Trilium-Notes)
+## Ubuntu server related knowledge
+* [Setup VNC server with TightVNC on Ubuntu](https://github.com/step-chen/knowledge/wiki/Setup-VNC-server-with-TightVNC-on-Ubuntu)
