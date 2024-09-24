@@ -4,15 +4,27 @@ QA
 #### Error after image update
 
 ```text-x-sh
-sudo docker exec -u 33 -it nextcloud php occ upgrade
+sudo docker exec -it --user www-data nextcloud php occ upgrade
 ```
 
-#### Rescan all files
+#### File operations
 
 ```text-x-sh
-sudo docker exec -ti --user www-data nextcloud /var/www/html/occ files:scan --all
+# Rescan the AppData folder
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ files:scan-app-data
+# Rescan all files
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ files:scan --all
+# Cleanup filecache
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ files:cleanup
+# Try and repair malformed filesystem tree structures
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ files:repair-tree
 ```
-
+#### Open or turn off maintenance mode
+```text-x-sh
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ maintenance:repair
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ maintenance:mode --on
+sudo docker exec -it --user www-data nextcloud /var/www/html/occ maintenance:mode --off
+```
 #### Enter sh of Nextcloud container
 
 ```text-x-sh
