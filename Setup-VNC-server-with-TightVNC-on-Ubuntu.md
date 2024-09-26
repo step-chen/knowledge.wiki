@@ -6,6 +6,7 @@ sudo apt update
 sudo apt upgrade
 ```
 ## Install desktop environment
+### Normal way to install
 I prefer three desktop environment, light-wight desktop environment I like xfce4 or Mate Desktop, normal environment just ubuntu-desktop. Choose one desktop environment you want.
 *   Ubuntu desktop environment
 ```text-x-sh
@@ -18,6 +19,11 @@ sudo apt install xfce4 xfce4-goodies
 *   Mate desktop environment
 ```text-x-sh
 sudo apt install mate-desktop-environment
+```
+### More easy way to install
+```text-x-sh
+sudo apt install tasksel
+sudo tasksel
 ```
 ## Install VNC server using TightVNC
 ### Install 
@@ -41,11 +47,20 @@ vi ~/.vnc/xstartup
 ```text-x-sh
 #!/bin/sh
 
-export XKL_XMODMAP_DISABLE=1
-export XDG_CURRENT_DESKTOP="GNOME-Flashback:GNOME"
-export XDG_MENU_PREFIX="gnome-flashback-"
+[ -x /etc/vnc/xstartup ] && exec /etc/vnc/xstartup
+[ -r $HOME/.Xresources ] && xrdb $HOME/.Xresources
 
-gnome-session --session=gnome-flashback-metacity --disable-acceleration-check
+source /etc/profile.d/apps-bin-path.sh
+source /etc/profile.d/xdg_dirs_desktop_session.sh
+
+export GNOME_SHELL_SESSION_MODE=ubuntu
+
+XAUTHORITY=$HOME/.Xauthority
+export XAUTHORITY
+
+/usr/bin/gnome-session
+
+x-window-manager
 ```
 *   xfce4 desktop environment xstartup to change the content to:
 ```text-x-sh
@@ -90,6 +105,20 @@ vncserver :1 -localhost no -geometry 1280x800 -depth 32
 ```
 Normally :1 means VNC server will run on display :1, so kill this VNC server should use “`vncserver -kill :1`”, the port should be 5901.
 ### Make VNC server automate startup
+#### Easy config with command
+```text-x-sh
+sudo vi /etc/tigervnc/vncserver.users
+```
+Add display config to the file `:<display no>=<user>`, such as:
+```text-plain
+:1=stephen
+```
+After finish editing the config, run below command to start the service and enable the service of `tigervncserver@:<display no>.service`.
+```text-x-sh
+sudo systemctl start tigervncserver@:1.service
+sudo systemctl enable tigervncserver@:1.service
+```
+#### Customize config
 Add a service file to the system
 ```text-x-sh
 sudo vi /etc/systemd/system/vncserver_<user>.service
